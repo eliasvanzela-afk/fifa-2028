@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "copa-dos-robos",
+  "title": "Copa dos Robôs",
+  "author": "Seu Nome",
+  "authorClass": "Sua Turma",
+  "discipline": "Pensamento Computacional",
+  "grades": ["6º", "7º", "8º", "9º"],
+  "tags": ["programacao", "algoritmos", "logica", "futebol"],
+  "description": "Programe a sequência de movimentos de um robô para driblar zagueiros e marcar gols.",
+  "instructions": "Escolha os comandos de direção e chute, monte seu algoritmo e clique em Executar para marcar o gol.",
+  "duration": 4,
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-12-01"
 }

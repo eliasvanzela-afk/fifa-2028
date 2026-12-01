@@ -11,13 +11,14 @@
     <!-- Cabeçalho com título, fase e pontos -->
     <header class="cabecalho">
       <div class="titulo-area">
+        <span class="badge-disciplina">Pensamento Computacional</span>
         <h1>⚽ Copa dos Robôs</h1>
-        <p class="subtitulo">Programe o robô para driblar e marcar o gol!</p>
+        <p class="subtitulo">Programe o robô para driblar os zagueiros e marcar o gol!</p>
       </div>
       <div class="placar-area">
-        <span class="etiqueta" id="texto-fase">Fase 1 de 10</span>
-        <span class="etiqueta" id="texto-pontos">Pontos: 0</span>
-        <button type="button" id="botao-tema" class="botao-secundario" aria-label="Alternar tema claro ou escuro">
+        <div class="etiqueta">Fase <strong id="texto-fase">1 / 10</strong></div>
+        <div class="etiqueta">Pontos <strong id="texto-pontos">0</strong></div>
+        <button type="button" id="botao-tema" class="btn btn-secundario" aria-label="Alternar tema claro ou escuro">
           🌓 Tema
         </button>
       </div>
@@ -35,7 +36,7 @@
       <div class="moldura-campo">
         <div id="campo-futebol" class="campo-futebol" role="grid" aria-label="Campo de futebol quadriculado"></div>
         <div class="legenda-campo">
-          <span>🤖 Seu Robô</span>
+          <span>🤖 Robô (seta = frente)</span>
           <span>⚽ Bola</span>
           <span>🛡️ Zagueiro</span>
           <span>🧤 Goleiro</span>
@@ -47,23 +48,23 @@
       <div class="painel-comandos">
         <h2>1. Escolha os comandos</h2>
         <div class="grade-botoes-comando">
-          <button type="button" class="botao-comando" data-comando="FRENTE">
+          <button type="button" class="btn btn-comando" data-comando="FRENTE">
             ⬆️ Frente
           </button>
-          <button type="button" class="botao-comando" data-comando="ESQUERDA">
+          <button type="button" class="btn btn-comando" data-comando="ESQUERDA">
             ↩️ Virar Esq.
           </button>
-          <button type="button" class="botao-comando" data-comando="DIREITA">
+          <button type="button" class="btn btn-comando" data-comando="DIREITA">
             ↪️ Virar Dir.
           </button>
-          <button type="button" class="botao-comando" data-comando="CHUTAR">
+          <button type="button" class="btn btn-comando" data-comando="CHUTAR">
             👟 Chutar
           </button>
         </div>
 
         <div class="cabecalho-sequencia">
           <h2>2. Seu Algoritmo (<span id="contador-comandos">0</span>/<span id="limite-comandos">6</span>)</h2>
-          <button type="button" id="botao-apagar-ultimo" class="botao-pequeno" title="Apagar último comando">
+          <button type="button" id="botao-apagar-ultimo" class="btn btn-pequeno" title="Apagar último comando">
             ⌫ Apagar
           </button>
         </div>
@@ -77,13 +78,13 @@
 
         <!-- Botões de ação -->
         <div class="acoes-execucao">
-          <button type="button" id="botao-executar" class="botao-principal">
+          <button type="button" id="botao-executar" class="btn btn-principal">
             ▶️ Executar
           </button>
-          <button type="button" id="botao-limpar" class="botao-secundario">
-            🔄 Reiniciar
+          <button type="button" id="botao-limpar" class="btn btn-secundario">
+            🔄 Limpar
           </button>
-          <button type="button" id="botao-proxima" class="botao-sucesso oculto">
+          <button type="button" id="botao-proxima" class="btn btn-sucesso oculto">
             ➡️ Próxima Fase
           </button>
         </div>
@@ -91,12 +92,15 @@
     </section>
 
     <!-- Tela final de vitória -->
-    <section id="tela-final" class="tela-final oculto">
-      <h2>🏆 Campeão da Copa dos Robôs!</h2>
-      <p id="resumo-final">Você completou todas as 10 fases de lógica de programação!</p>
-      <button type="button" id="botao-jogar-novamente" class="botao-principal">
-        🔁 Jogar Novamente
-      </button>
+    <section id="tela-final" class="overlay oculto">
+      <div class="modal">
+        <div class="modal-icon">🏆</div>
+        <h2>Campeão da Copa dos Robôs!</h2>
+        <p id="resumo-final">Você completou todas as 10 fases de lógica de programação!</p>
+        <button type="button" id="botao-jogar-novamente" class="btn btn-principal full">
+          🔁 Jogar Novamente
+        </button>
+      </div>
     </section>
   </main>
 
