@@ -1,33 +1,44 @@
+/* =========================================================
+   TEMA CLARO E ESCURO (Cores vibrantes estilo Arcade)
+   ========================================================= */
 :root {
-  --bg: #f1f5f9;
+  --bg: #e0e7ff;
+  --bg-pattern: #c7d2fe;
   --panel: #ffffff;
-  --panel-2: #f8fafc;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --brand: #2563eb;
+  --panel-2: #f1f5f9;
+  --ink: #1e1b4b;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --brand: #4f46e5;
+  --brand-dark: #3730a3;
   --brand-ink: #ffffff;
   --accent: #f59e0b;
+  --accent-dark: #b45309;
   --correct: #16a34a;
-  --shadow: 0 10px 30px rgb(15 23 42 / 0.08);
+  --shadow: 0 12px 0 rgb(30 27 75 / 0.12), 0 20px 30px rgb(30 27 75 / 0.1);
 }
 
 [data-theme="dark"] {
-  --bg: #0b1120;
-  --panel: #111827;
-  --panel-2: #0f172a;
+  --bg: #090d16;
+  --bg-pattern: #172033;
+  --panel: #131b2e;
+  --panel-2: #0d1322;
   --ink: #f8fafc;
   --muted: #94a3b8;
-  --line: #1f2937;
-  --brand: #3b82f6;
+  --line: #26334d;
+  --brand: #6366f1;
+  --brand-dark: #4338ca;
   --brand-ink: #ffffff;
   --accent: #fbbf24;
+  --accent-dark: #d97706;
   --correct: #22c55e;
-  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  --shadow: 0 12px 0 rgb(0 0 0 / 0.45), 0 20px 35px rgb(0 0 0 / 0.5);
 }
 
+/* Correção: era "-" e agora é "*" para funcionar em toda a página */
 * {
   box-sizing: border-box;
+  user-select: none; /* Evita selecionar texto sem querer ao clicar rápido */
 }
 
 html,
@@ -36,10 +47,13 @@ body {
 }
 
 body {
-  background: var(--bg);
+  min-height: 100vh;
+  background-color: var(--bg);
+  /* Fundo pontilhado estilo caderno/tabuleiro de jogo */
+  background-image: radial-gradient(var(--bg-pattern) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
   color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
-    sans-serif;
+  font-family: "Trebuchet MS", "Segoe UI", Roboto, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -49,97 +63,146 @@ body {
   padding: clamp(14px, 3vw, 26px);
 }
 
+/* =========================================================
+   CABEÇALHO DO JOGO
+   ========================================================= */
 .top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .kicker {
   display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-weight: 900;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--brand);
 }
 
 h1 {
-  margin: 4px 0 0;
-  font-size: clamp(22px, 4.6vw, 30px);
-  line-height: 1.1;
+  margin: 6px 0 0;
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 900;
+  line-height: 1.05;
   letter-spacing: -0.02em;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.08);
 }
 
 .subtitle {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.btn {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
-  border-radius: 10px;
-  padding: 9px 13px;
   font-size: 13px;
   font-weight: 700;
+}
+
+/* =========================================================
+   BOTÕES 3D ESTILO ARCADE (Mínimo 44px para celular)
+   ========================================================= */
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 800;
   font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   cursor: pointer;
+  transition: transform 0.08s ease, border-bottom-width 0.08s ease;
 }
 
 .btn:hover {
   border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+/* Efeito de botão afundando quando clica */
+.btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
 }
 
 .btn-primary {
   background: var(--brand);
-  border-color: var(--brand);
+  border-color: var(--brand-dark);
   color: var(--brand-ink);
+}
+
+.btn-primary:hover {
+  border-color: var(--brand-dark);
+  filter: brightness(1.08);
 }
 
 .btn.full {
   width: 100%;
-  margin-top: 16px;
+  margin-top: 18px;
+  font-size: 16px;
+  padding: 12px 18px;
 }
 
+/* =========================================================
+   PLACAR / HUD DO JOGADOR
+   ========================================================= */
 .hud {
   display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .pill {
   display: inline-flex;
-  gap: 4px;
+  gap: 6px;
   align-items: center;
-  border-radius: 999px;
+  border-radius: 12px;
   background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 6px 11px;
-  font-size: 12px;
-  font-weight: 700;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .pill strong {
-  color: var(--ink);
+  color: var(--brand);
+  font-size: 16px;
+  font-weight: 900;
 }
 
+/* =========================================================
+   ARENA DO JOGO
+   ========================================================= */
 .board {
   position: relative;
   height: min(58vh, 420px);
   min-height: 300px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
+  border: 3px solid var(--brand);
+  border-radius: 22px;
+  background-color: var(--panel);
+  /* Grade sutil na arena para dar sensação de campo de jogo */
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
   box-shadow: var(--shadow);
+  cursor: crosshair; /* Mira no mouse dentro da arena */
 }
 
 .start-hint {
@@ -148,50 +211,84 @@ h1 {
   display: grid;
   place-items: center;
   margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
+  padding: 20px;
+  text-align: center;
+  background: rgb(15 23 42 / 0.15);
+  backdrop-filter: blur(2px);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
 }
 
+/* =========================================================
+   ALVO INTERATIVO
+   ========================================================= */
 .target {
   position: absolute;
-  width: 64px;
-  height: 64px;
-  border: 0;
+  width: 66px;
+  height: 66px;
+  border: 3px solid #ffffff;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #ffffff 0 18%, var(--accent) 19% 40%, #ffffff 41% 52%, var(--brand) 53% 100%);
-  box-shadow: 0 6px 16px rgb(37 99 235 / 0.35);
+  background: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 0 18%,
+    var(--accent) 19% 42%,
+    #ffffff 43% 54%,
+    var(--brand) 55% 100%
+  );
+  box-shadow:
+    0 6px 0 var(--brand-dark),
+    0 10px 20px rgb(0 0 0 / 0.35);
   cursor: pointer;
-  animation: pop 0.18s ease;
+  animation: pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), pulse 1.2s infinite ease-in-out;
+}
+
+.target:hover {
+  filter: brightness(1.1);
 }
 
 .target:active {
-  transform: scale(0.94);
+  transform: scale(0.88);
+  box-shadow: 0 2px 0 var(--brand-dark);
 }
 
 @keyframes pop {
   from {
-    transform: scale(0.6);
+    transform: scale(0.3) rotate(-25deg);
     opacity: 0;
   }
   to {
-    transform: scale(1);
+    transform: scale(1) rotate(0deg);
     opacity: 1;
   }
 }
 
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* =========================================================
+   RODAPÉ E TELA DE VITÓRIA / FIM DE JOGO (MODAL)
+   ========================================================= */
 .bottom {
-  margin-top: 12px;
+  margin-top: 16px;
   color: var(--muted);
   font-size: 12px;
+  font-weight: 700;
   text-align: center;
 }
 
 code {
-  background: var(--panel-2);
+  background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 5px;
+  border-radius: 6px;
+  padding: 2px 6px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
 }
@@ -203,7 +300,7 @@ code {
   display: grid;
   place-items: center;
   padding: 18px;
-  background: rgb(2 6 23 / 0.55);
+  background: rgb(9 13 22 / 0.72);
   backdrop-filter: blur(6px);
 }
 
@@ -212,31 +309,41 @@ code {
 }
 
 .modal {
-  width: min(360px, 100%);
+  width: min(380px, 100%);
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 26px;
+  border: 3px solid var(--brand);
+  border-bottom-width: 8px;
+  border-radius: 24px;
+  padding: 28px 24px;
   text-align: center;
-  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  box-shadow: 0 25px 60px rgb(0 0 0 / 0.5);
+  animation: pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .modal-icon {
-  font-size: 40px;
+  font-size: 52px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.2));
 }
 
 .modal h2 {
-  margin: 8px 0 0;
-  font-size: 22px;
+  margin: 12px 0 0;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--brand);
 }
 
 .modal p {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.5;
 }
 
+/* =========================================================
+   TELA CHEIA E ACESSIBILIDADE
+   ========================================================= */
 @media (min-width: 700px) {
   html.is-fullscreen .app,
   html.is-standalone .app {
@@ -254,6 +361,7 @@ code {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
 }
